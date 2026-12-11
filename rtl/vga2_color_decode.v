@@ -8,9 +8,10 @@ module vga2_color_decode (
 );
     reg [7:0] rgb;
     assign {r, g, b} = rgb;
+
     always @(*) begin
         case (color)
-           3'b000: rgb = 8'b111_011_00; // Оранжевый
+            3'b000: rgb = 8'b111_011_00; // Оранжевый
             3'b001: rgb = 8'b111_000_00; // Красный
             3'b010: rgb = 8'b000_000_11; // Синий
             3'b011: rgb = 8'b000_111_00; // Зелёный

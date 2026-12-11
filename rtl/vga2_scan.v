@@ -35,7 +35,7 @@ module vga2_scan (
     wire in_grid = de && (x >= GRID_X) && (x <= GRID_X_END) && (y <= GRID_Y_END);
 `ifdef TETRIS_ILA
     // Сигнал захватывается вместе с пикселем. У кодов стены (8) и пустой клетки (0) младшие биты равны 000.
-    reg ila_piece_pixel;
+    (* MARK_DEBUG = "TRUE" *) reg ila_piece_pixel;
     always @(posedge clk)
         ila_piece_pixel <= !rst && in_grid && tile_color[2:0] != 0;
 `endif

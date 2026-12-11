@@ -78,10 +78,10 @@ module playfield #(
     wire clearing = (state == ST_RESET);
     wire write_cell = !reset && (clearing || state == ST_LOCK);
 `ifdef TETRIS_ILA
-    wire [ROW_BITS-1:0] ila_piece_row = cur_row[ROW_BITS-1:0];
-    wire [COL_BITS-1:0] ila_piece_col = cur_col[COL_BITS-1:0];
-    wire ila_piece_active = piece_active;
-    wire ila_field_write = write_cell;
+    (* MARK_DEBUG = "TRUE" *) wire [ROW_BITS-1:0] ila_piece_row = cur_row[ROW_BITS-1:0];
+    (* MARK_DEBUG = "TRUE" *) wire [COL_BITS-1:0] ila_piece_col = cur_col[COL_BITS-1:0];
+    (* MARK_DEBUG = "TRUE" *) wire ila_piece_active = piece_active;
+    (* MARK_DEBUG = "TRUE" *) wire ila_field_write = write_cell;
 `endif
     wire [ROW_BITS+COL_BITS-1:0] write_addr = clearing ? address(clear_row, clear_col) :
         address(cur_row + cur_shape_row[lock_index], cur_col + cur_shape_col[lock_index]);
